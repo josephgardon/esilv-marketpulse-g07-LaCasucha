@@ -1,0 +1,47 @@
+name: Release
+
+# Started by hand after the last merge: a tag is a team decision.
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Version SemVer, sans le v (exemple : 1.0.0)"
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  tag:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    env:
+      VERSION: ${{ inputs.version }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Check the version number and refuse duplicates
+        run: |
+          [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "Version invalide"; exit 1; }
+          if git rev-parse -q --verify "refs/tags/v$VERSION"; then
+            echo "Le tag v$VERSION existe déjà"
+            exit 1
+          fi
+      - name: Run the checks again before tagging
+        run: |
+          python -m pip install -r requirements.txt
+          ruff check .
+          ruff format --check .
+          python -m pytest -q
+      - name: Create the annotated tag and the release
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git tag -a "v$VERSION" -m "MarketPulse v$VERSION"
+          git push origin "v$VERSION"
+          gh release create "v$VERSION" --verify-tag --title "MarketPulse v$VERSION" --generate-notes
