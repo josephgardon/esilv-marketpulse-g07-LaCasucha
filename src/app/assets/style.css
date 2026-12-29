@@ -1,0 +1,28 @@
+body { margin: 0; background: #f6f7f9; color: #191919; font-family: system-ui, sans-serif; }
+main { max-width: 1120px; margin: 0 auto; padding: 24px 20px 48px; }
+h1 { margin: 0; font-size: 28px; }
+.lead { margin: 4px 0 20px; font-size: 18px; color: #555; }
+
+.controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; }
+.control label { display: block; margin-bottom: 4px; font-size: 13px; color: #555; }
+
+.banner { margin: 16px 0 8px; padding: 10px 14px; border-radius: 6px; background: #e8f1fc; }
+.banner.warning { background: #fff1cf; font-weight: 600; }
+.period { margin: 0 0 12px; color: #555; }
+
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; }
+.card { padding: 16px; border: 1px solid #e2e4e8; border-radius: 8px; background: #fff; }
+.card h2 { margin: 2px 0 8px; font-size: 18px; }
+.card-role { font-size: 13px; color: #666; }
+.card-value { font-size: 32px; font-weight: 600; }
+.card dl { display: grid; grid-template-columns: 1fr auto; gap: 6px; margin: 14px 0 0; font-size: 14px; }
+.card dt { color: #555; }
+.card dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; }
+
+.dash-graph { margin-top: 12px; border: 1px solid #e2e4e8; border-radius: 8px; background: #fff; overflow: hidden; }
+details { margin-top: 16px; }
+summary { cursor: pointer; font-weight: 600; }
+#quality { overflow-x: auto; }
+table { margin-top: 10px; border-collapse: collapse; font-size: 14px; }
+th, td { padding: 6px 14px 6px 0; border-bottom: 1px solid #e2e4e8; text-align: left; }
+.note { margin-top: 20px; font-size: 13px; color: #666; }
