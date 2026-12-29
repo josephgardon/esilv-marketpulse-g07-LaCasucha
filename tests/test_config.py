@@ -13,3 +13,9 @@ def test_trois_series_differentes_sans_apple():
 def test_periode_d_environ_un_an():
     jours = (pd.Timestamp(config.DATE_FIN) - pd.Timestamp(config.DATE_DEBUT)).days
     assert 360 <= jours <= 370
+
+
+def test_chaque_serie_a_un_nom():
+    # Le dashboard affiche config.NOMS[symbole] : il faut un nom pour chaque série
+    for symbole in config.SYMBOLES:
+        assert symbole in config.NOMS
