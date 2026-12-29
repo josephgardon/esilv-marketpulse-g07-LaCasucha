@@ -11,11 +11,12 @@ ACTION_B = "GLE.PA"
 INDICE = "^FCHI"
 SYMBOLES = [ACTION_A, ACTION_B, INDICE]
 
-# Les noms affichés dans le dashboard
+# Les noms affichés dans le dashboard.
+# On réutilise les constantes : si on change un symbole, le nom suit tout seul.
 NOMS = {
-    "BNP.PA": "BNP Paribas",
-    "GLE.PA": "Société Générale",
-    "^FCHI": "CAC 40",
+    ACTION_A: "BNP Paribas",
+    ACTION_B: "Société Générale",
+    INDICE: "CAC 40",
 }
 
 # Période fixe d'un an : tout le monde retrouve les mêmes chiffres
