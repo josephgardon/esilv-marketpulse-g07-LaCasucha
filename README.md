@@ -72,8 +72,7 @@ Chaque Pull Request lance deux jobs : `lint` (Ruff) et `tests` (pytest). Les ver
 
 ## Usage de l'IA
 
-L'intervenant a autorisé l'usage de l'IA. Une IA (Claude) a aidé à écrire le code et la documentation. L'équipe a relu, testé et sait expliquer chaque partie.
-
+L'intervenant a autorisé l'usage de l'IA. Nous avons donc utilisé l’ia pour nous aider sur la partie code. Nous avons ensuite pris le temps de comprendre chaque partie de ce code.
 ## Limites connues
 
 - Yahoo Finance est une source gratuite sans garantie : elle peut être lente, bloquée ou corrigée après coup.
